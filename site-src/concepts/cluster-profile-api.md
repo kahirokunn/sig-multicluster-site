@@ -18,9 +18,12 @@ You can read more details about the API in the [KEP-4322](https://github.com/kub
 
 - **Cluster Manager**: A controller that creates a ClusterProfile for each
   member cluster and keeps its status up to date. Each cluster manager MUST
-  have a unique name, recorded in `spec.clusterManager.name`. Each
-  ClusterProfile MUST include the `x-k8s.io/cluster-manager` label with the same
-  value. If multiple controllers update status, they use [Server-Side
+  have a unique name. The immutable `spec.clusterManager.name` field identifies
+  the cluster manager that owns the ClusterProfile. A cluster manager MAY add
+  the `x-k8s.io/cluster-manager` label so consumers can filter ClusterProfiles
+  by cluster manager. If present, the label value MUST match
+  `spec.clusterManager.name`.
+  If multiple controllers update status, they use [Server-Side
   Apply](https://kubernetes.io/docs/reference/using-api/server-side-apply/)
   with distinct field managers.
 
